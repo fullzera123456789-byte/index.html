@@ -20,3 +20,11 @@ https://fullzera123456789-byte.github.io/index.html/
 - Lista `H`: `Nome|slug|Função` (HC, Mid, Off, Suporte).
 - `IT`: nomes dos itens. `BASE`: builds padrão por função.
 - `EP`, `CR`, `SUP_BAN`, `SUP_VS` e `counterFor()`: itens situacionais contra os inimigos marcados.
+
+## Rotina: "atualiza as builds"
+
+1. `curl https://api.opendota.com/api/heroes` (lista de heróis com id) e `.../api/constants/items` (nomes, fotos e componentes dos itens).
+2. Para cada herói: `.../api/heroes/<id>/itemPopularity`, com pelo menos 1 s entre as requisições.
+3. Montar `heroItems[slug]`: Inicial = top 6 de `start_game_items`; Início/Core/Final = top 3/4/4 itens prontos de `early/mid/late_game_items`, sem consumíveis, receitas e componentes de outro item da mesma build.
+4. Item novo: colocar o nome em `IT` e a foto em `IMGS.i` (regra de sempre colocar foto).
+5. O Dota2ProTracker bloqueia acesso automático (Cloudflare e robots.txt). Não tentar contornar; usar só o que aparece em buscas na web.
